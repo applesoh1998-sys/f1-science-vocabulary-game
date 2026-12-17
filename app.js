@@ -90,7 +90,7 @@
         <div class="card-controls"><button class="secondary-button" data-action="prev-card" ${state.card === 0 ? 'disabled' : ''}>← 上一张</button><button class="primary-button" data-action="${last ? 'show-summary' : 'next-card'}">${last ? '查看词汇总结 →' : '下一张 →'}</button></div>
         <div class="progress-track"><span style="width:${((state.card + 1) / set.words.length) * 100}%"></span></div>
       </section>
-      <section class="study-heading"><p class="eyebrow">${set.chapter.toUpperCase()} · PART ${set.part} · ${set.label.toUpperCase()}</p><h1>先认识，再挑战<span class="title-spark">✦</span></h1><p>点击词卡查看华文。学完20个词后，先看总结，再开始口头练习。</p></section>
+      <nav class="study-shortcuts" aria-label="快速前往"><button class="secondary-button" type="button" data-action="quick-practice">直接去练习</button><button class="secondary-button" type="button" data-action="quick-summary">直接看总结</button></nav><section class="study-heading"><p class="eyebrow">${set.chapter.toUpperCase()} · PART ${set.part} · ${set.label.toUpperCase()}</p><h1>先认识，再挑战<span class="title-spark">✦</span></h1><p>点击词卡查看华文。学完20个词后，先看总结，再开始口头练习。</p></section>
       <p class="game-tip">这一轮的学习进度只在当前页面中显示，不会保存。</p></div>`;
   }
 
@@ -180,8 +180,8 @@
     if (action === 'flip') { state.revealed = !state.revealed; renderStudy(); return; }
     if (action === 'prev-card') { state.card = Math.max(0, state.card - 1); state.revealed = false; renderStudy(); return; }
     if (action === 'next-card') { state.card = Math.min(currentSet().words.length - 1, state.card + 1); state.revealed = false; renderStudy(); return; }
-    if (action === 'show-summary') { state.summaryPage = 0; renderSummary(); return; }
-    if (action === 'summary-next') { state.summaryPage += 1; renderSummary(); return; }
+    if (action === 'show-summary' || action === 'quick-summary') { state.summaryPage = 0; renderSummary(); return; }
+    if (action === 'quick-practice') { renderModePicker(); return; } if (action === 'summary-next') { state.summaryPage += 1; renderSummary(); return; }
     if (action === 'summary-prev') { state.summaryPage = Math.max(0, state.summaryPage - 1); renderSummary(); return; }
     if (action === 'back-to-cards') { renderStudy(); return; }
     if (action === 'choose-mode') { renderModePicker(); return; }
