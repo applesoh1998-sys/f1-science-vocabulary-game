@@ -2,7 +2,7 @@
   const app = document.querySelector('#app');
   const toastEl = document.querySelector('#toast');
   const sets = window.WORD_SETS || [];
-  const state = { screen: 'home', setIndex: 0, card: 0, mode: '', question: 0, revealed: false, summaryPage: 0 };
+  const state = { screen: 'home', setIndex: 0, card: 0, mode: '', question: 0, revealed: false, summaryPage: 0, spellingValue: '', spellingChecked: false };
   const lang = { bm: 'Bahasa Melayu', en: 'English' };
   const currentSet = () => sets[state.setIndex];
   const currentWord = (index = state.card) => currentSet().words[index];
@@ -89,8 +89,12 @@
         </button>
         <div class="card-controls"><button class="secondary-button" data-action="prev-card" ${state.card === 0 ? 'disabled' : ''}>← 上一张</button><button class="primary-button" data-action="${last ? 'show-summary' : 'next-card'}">${last ? '查看词汇总结 →' : '下一张 →'}</button></div>
         <div class="progress-track"><span style="width:${((state.card + 1) / set.words.length) * 100}%"></span></div>
+        <nav class="study-shortcuts" aria-label="快速前往">
+          <button class="secondary-button" type="button" data-action="quick-practice">直接去练习</button>
+          <button class="secondary-button" type="button" data-action="quick-summary">直接看总结</button>
+        </nav>
       </section>
-      <nav class="study-shortcuts" aria-label="快速前往"><button class="secondary-button" type="button" data-action="quick-practice">直接去练习</button><button class="secondary-button" type="button" data-action="quick-summary">直接看总结</button></nav><section class="study-heading"><p class="eyebrow">${set.chapter.toUpperCase()} · PART ${set.part} · ${set.label.toUpperCase()}</p><h1>先认识，再挑战<span class="title-spark">✦</span></h1><p>点击词卡查看华文。学完20个词后，先看总结，再开始口头练习。</p></section>
+      <section class="study-heading"><p class="eyebrow">${set.chapter.toUpperCase()} · PART ${set.part} · ${set.label.toUpperCase()}</p><h1>先认识，再挑战<span class="title-spark">✦</span></h1><p>点击词卡查看华文。学完20个词后，先看总结，再开始口头练习。</p></section>
       <p class="game-tip">这一轮的学习进度只在当前页面中显示，不会保存。</p></div>`;
   }
 
@@ -127,7 +131,39 @@
       <section class="mode-grid">
         <button class="mode-card mode-blue" data-action="start-mode" data-mode="paired"><span class="mode-number">练习 A</span><span class="mode-title">隐藏华文</span><span class="mode-copy">屏幕显示马来文或英文，学生说出另一种语言。</span><span class="mode-example">Bahaya kesihatan <b>→ 说出英文</b></span><span class="mode-cta">开始口头配对 <b>→</b></span></button>
         <button class="mode-card mode-gold" data-action="start-mode" data-mode="chinese"><span class="mode-number">练习 B</span><span class="mode-title">说出华文</span><span class="mode-copy">屏幕显示马来文和英文，学生说出华文意思。</span><span class="mode-example">Bahaya kesihatan · Health hazard <b>→ 说出华文</b></span><span class="mode-cta">开始华文抢答 <b>→</b></span></button>
+        <button class="mode-card mode-spelling-blue" data-action="start-mode" data-mode="spell-en"><span class="mode-number">练习 C · SPELLING</span><span class="mode-title">英文拼写</span><span class="mode-copy">看华文提示，拼出对应的英文词汇。</span><span class="mode-example">健康危害 <b>→ Spell “Health hazard”</b></span><span class="mode-cta">开始英文拼写 <b>→</b></span></button>
+        <button class="mode-card mode-spelling-gold" data-action="start-mode" data-mode="spell-bm"><span class="mode-number">练习 D · EJAAN</span><span class="mode-title">马来文拼写</span><span class="mode-copy">看华文提示，拼出对应的马来文词汇。</span><span class="mode-example">健康危害 <b>→ Eja “Bahaya kesihatan”</b></span><span class="mode-cta">开始马来文 Ejaan <b>→</b></span></button>
       </section><p class="game-tip">不计分、不保存；按自己的节奏练完一轮即可。</p>`;
+  }
+
+  function renderSpellingPractice() {
+    setScreen('spelling');
+    const set = currentSet();
+    if (state.question >= set.words.length) return renderComplete();
+    const word = currentWord(state.question);
+    const targetKey = state.mode === 'spell-en' ? 'en' : 'bm';
+    const targetLanguage = targetKey === 'en' ? 'English spelling' : 'Ejaan Bahasa Melayu';
+    const target = word[targetKey];
+    const isCorrect = state.spellingValue.trim().toLocaleLowerCase() === target.toLocaleLowerCase();
+    const response = state.spellingChecked
+      ? `<p class="spelling-feedback ${isCorrect ? 'is-correct' : 'is-incorrect'}" role="status">${isCorrect ? '✓ 拼写正确！' : '再检查一下拼写，可以修改后重试。'}</p>`
+      : '';
+    const answer = state.revealed
+      ? `<div class="oral-answer"><span>参考答案 · ${targetLanguage}</span><strong>${target}</strong></div>`
+      : '';
+    app.innerHTML = `<div class="practice-view spelling-view">${topLine(targetKey === 'en' ? '英文拼写' : '马来文 Ejaan', `${state.question + 1} / ${set.words.length}`)}
+      <section class="oral-panel spelling-panel"><div class="question-overline"><span>第 ${String(state.question + 1).padStart(2, '0')} 题</span><span>${targetLanguage}</span></div>
+        <div class="oral-prompt spelling-prompt"><span class="question-language">华文提示</span><strong>${word.zh}</strong><span class="spelling-direction">${targetKey === 'en' ? '请拼写英文' : '请拼写马来文'}</span></div>
+        <form class="spelling-form" data-action="check-spelling"><label for="spelling-answer">输入拼写，或看提示后口头拼读</label><input id="spelling-answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(state.spellingValue)}" placeholder="在这里输入答案" aria-describedby="spelling-help"><div class="spelling-controls"><button class="primary-button" type="submit">检查拼写</button><button class="secondary-button" type="button" data-action="show-spelling-answer">显示答案</button></div></form>
+        ${response}${answer}
+        <div class="oral-controls"><button class="secondary-button" data-action="back-modes">换一种练法</button><button class="primary-button" data-action="next-spelling" ${(!isCorrect && !state.revealed) ? 'disabled' : ''}>${state.question === set.words.length - 1 ? '完成这一轮 →' : '下一题 →'}</button></div>
+        <div class="progress-track"><span style="width:${((state.question + 1) / set.words.length) * 100}%"></span></div>
+      </section><section class="game-intro oral-intro"><p class="eyebrow">${set.chapter.toUpperCase()} · PART ${set.part} · ${set.label.toUpperCase()}</p><h1>${targetKey === 'en' ? 'Spelling · 英文拼写' : 'Ejaan · 马来文拼写'}<span class="title-spark">✦</span></h1><p>根据华文提示，拼写出${targetKey === 'en' ? '英文' : '马来文'}词汇。</p></section>
+      <p class="game-tip">输入后检查拼写，或让学生先口头拼读；本练习不保存答案和成绩。</p></div>`;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   }
 
   function renderOralPractice() {
@@ -168,8 +204,24 @@
     state.mode = mode;
     state.question = 0;
     state.revealed = false;
+    state.spellingValue = '';
+    state.spellingChecked = false;
+    if (mode.startsWith('spell-')) return renderSpellingPractice();
     renderOralPractice();
   }
+
+  app.addEventListener('input', (event) => {
+    if (event.target.matches('#spelling-answer')) state.spellingValue = event.target.value;
+  });
+
+  app.addEventListener('submit', (event) => {
+    if (!event.target.matches('[data-action="check-spelling"]')) return;
+    event.preventDefault();
+    state.spellingValue = event.target.elements.answer.value;
+    state.spellingChecked = true;
+    renderSpellingPractice();
+    document.querySelector('#spelling-answer')?.focus({ preventScroll: true });
+  });
 
   document.addEventListener('click', async (event) => {
     const button = event.target.closest('[data-action]');
@@ -180,12 +232,16 @@
     if (action === 'flip') { state.revealed = !state.revealed; renderStudy(); return; }
     if (action === 'prev-card') { state.card = Math.max(0, state.card - 1); state.revealed = false; renderStudy(); return; }
     if (action === 'next-card') { state.card = Math.min(currentSet().words.length - 1, state.card + 1); state.revealed = false; renderStudy(); return; }
-    if (action === 'show-summary' || action === 'quick-summary') { state.summaryPage = 0; renderSummary(); return; }
-    if (action === 'quick-practice') { renderModePicker(); return; } if (action === 'summary-next') { state.summaryPage += 1; renderSummary(); return; }
+    if (action === 'show-summary') { state.summaryPage = 0; renderSummary(); return; }
+    if (action === 'quick-summary') { state.summaryPage = 0; renderSummary(); return; }
+    if (action === 'quick-practice') { renderModePicker(); return; }
+    if (action === 'summary-next') { state.summaryPage += 1; renderSummary(); return; }
     if (action === 'summary-prev') { state.summaryPage = Math.max(0, state.summaryPage - 1); renderSummary(); return; }
     if (action === 'back-to-cards') { renderStudy(); return; }
     if (action === 'choose-mode') { renderModePicker(); return; }
     if (action === 'start-mode') { startMode(button.dataset.mode); return; }
+    if (action === 'show-spelling-answer') { state.revealed = true; renderSpellingPractice(); return; }
+    if (action === 'next-spelling') { state.question += 1; state.spellingValue = ''; state.spellingChecked = false; state.revealed = false; renderSpellingPractice(); return; }
     if (action === 'reveal') { state.revealed = true; renderOralPractice(); return; }
     if (action === 'next-question') { state.question += 1; state.revealed = false; renderOralPractice(); return; }
     if (action === 'back-modes') { renderModePicker(); return; }
@@ -209,3 +265,4 @@
 
   renderHome();
 })();
+
