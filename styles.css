@@ -236,6 +236,7 @@ h2 { margin-bottom: 0; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.02
 .mode-card { min-height: 350px; border: 2px solid #afc1ca; border-radius: 22px; background: #fff; text-align: left; padding: 29px; display: flex; flex-direction: column; cursor: pointer; transition: transform .18s, box-shadow .18s; }
 .mode-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px #163f551f; }
 .mode-blue { border-top: 8px solid #08759c; }.mode-gold { border-top: 8px solid #d59b00; }
+.mode-spelling-blue { border-top: 8px solid #168b79; }.mode-spelling-gold { border-top: 8px solid #9b6cbb; }
 .mode-number { font-size: 15px; letter-spacing: .12em; font-weight: 900; color: #344e62; }
 .mode-title { font-size: clamp(32px, 3vw, 42px); font-weight: 900; color: #103a55; margin-top: 15px; }
 .mode-copy { font-size: 19px; line-height: 1.55; color: #344e62; margin-top: 8px; }
@@ -256,6 +257,17 @@ h2 { margin-bottom: 0; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.02
 .oral-answer { min-height: 120px; margin-top: 14px; padding: 19px 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-radius: 13px; background: #e8f5ed; border: 2px solid #83b799; }
 .oral-answer span { font-size: 15px; color: #244c37; font-weight: 800; }
 .oral-answer strong { font-size: clamp(28px, 3.3vw, 43px); color: #123f2a; }
+.spelling-prompt { min-height: 235px; }
+.spelling-direction { margin-top: 16px; color: #ffe07a; font-size: clamp(20px, 2vw, 28px); font-weight: 800; }
+.spelling-form { margin-top: 16px; }
+.spelling-form label { display: block; margin-bottom: 9px; color: #23485d; font-size: 18px; font-weight: 900; }
+.spelling-form input { width: 100%; min-height: 66px; padding: 12px 18px; border: 2px solid #7896a7; border-radius: 12px; background: #fff; color: #102d43; font: inherit; font-size: clamp(23px, 2.5vw, 34px); font-weight: 800; }
+.spelling-form input:focus { outline: 4px solid #ffd447; outline-offset: 2px; border-color: #075c83; }
+.spelling-controls { display: flex; gap: 12px; margin-top: 12px; }
+.spelling-controls button { flex: 1; }
+.spelling-feedback { margin: 12px 0 0; padding: 14px 18px; border-radius: 12px; font-size: 20px; font-weight: 900; }
+.spelling-feedback.is-correct { color: #174d35; background: #e1f2e7; border: 2px solid #75b28c; }
+.spelling-feedback.is-incorrect { color: #6b3900; background: #fff0d4; border: 2px solid #d8a84e; }
 .oral-controls { display: flex; justify-content: space-between; gap: 14px; margin-top: 17px; }
 
 .result-wrap { position: relative; overflow: hidden; width: min(780px, 100%); margin: 55px auto 34px; text-align: center; padding: 45px 42px; border: 2px solid #a9bdc8; background: #fff; border-radius: 25px; box-shadow: 0 15px 40px #12415b0c; }
@@ -350,10 +362,10 @@ h2 { margin-bottom: 0; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.02
 .study-view .flashcard {
   height: clamp(270px, 35vh, 390px);
   min-height: 0;
-}.study-view .flash-term { max-width: 92%; text-wrap: balance; }
-.study-shortcuts { display: flex; justify-content: center; gap: 12px; margin: 14px auto 0; }
+}
+.study-view .flash-term { max-width: 92%; text-wrap: balance; }
+.study-shortcuts { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
 .study-shortcuts .secondary-button { min-height: 48px; padding: 0 20px; font-size: 16px; }
-@media (max-width: 600px) { .study-shortcuts { gap: 8px; } .study-shortcuts .secondary-button { min-height: 44px; padding: 0 12px; font-size: 14px; } }
 .study-heading { text-align: center; padding: 11px 0 0; }
 .study-heading .eyebrow { margin-bottom: 4px; font-size: 14px; }
 .study-heading h1 { margin: 0; color: #103a55; font-size: clamp(27px, 2.6vw, 38px); line-height: 1.16; }
@@ -396,6 +408,8 @@ h2 { margin-bottom: 0; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.02
   .study-heading h1 { font-size: 25px; }
   .study-heading .eyebrow { font-size: 11px; }
   .study-heading p:last-child { font-size: 14px; }
+  .study-shortcuts { gap: 9px; }
+  .study-shortcuts .secondary-button { min-height: 44px; padding: 0 13px; font-size: 13px; }
   .next-set-promo { gap: 11px; padding: 15px; flex-wrap: wrap; }
   .promo-badge { font-size: 11px; }
   .promo-copy { flex-basis: calc(100% - 132px); }
@@ -507,3 +521,4 @@ h2 { margin-bottom: 0; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.02
   .summary-actions { flex-direction: column-reverse; }
   .summary-actions button { width: 100%; }
 }
+
