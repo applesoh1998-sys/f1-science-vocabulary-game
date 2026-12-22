@@ -263,6 +263,9 @@
     }
   });
 
-  renderHome();
+  const requestedPart = new URLSearchParams(location.search).get('part');
+  const requestedIndex = sets.findIndex(set => String(set.part) === requestedPart);
+  if (requestedIndex >= 0) openSet(requestedIndex);
+  else renderHome();
 })();
 

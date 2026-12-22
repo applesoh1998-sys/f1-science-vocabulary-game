@@ -1,32 +1,20 @@
 <!doctype html>
 <html lang="zh-Hans">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0c2b43" />
-    <meta name="description" content="F1 Science Bab 1 三语生字卡与口头练习游戏。" />
-    <title>F1 Science 生字大挑战</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script src="words.js" defer></script>
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <div class="page-shell">
-      <header class="topbar">
-        <a class="brand" href="#home" data-action="home" aria-label="F1 Science 生字大挑战首页">
-          <span class="brand-mark">F1</span>
-          <span>SCIENCE <span class="brand-light">VOCABULARY</span></span>
-        </a>
-        <button class="icon-button" type="button" data-action="fullscreen" aria-label="全屏显示" title="全屏显示">⛶</button>
-      </header>
-
-      <main id="app" tabindex="-1" aria-live="polite"></main>
-
-      <footer class="site-footer">
-        <span>F1 Science · 学好生字，科学更有趣。</span>
-        <span>不保存成绩或进度</span>
-      </footer>
-    </div>
-    <div id="toast" class="toast hidden" role="status"></div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d43">
+  <title>互动教学中心 · Classroom Hub</title>
+  <link rel="stylesheet" href="hub.css">
+  <script src="hub-data.js" defer></script>
+  <script src="hub.js" defer></script>
+</head>
+<body>
+  <header class="hub-header">
+    <a class="hub-brand" href="#/" aria-label="互动教学中心首页"><span class="brand-icon">✦</span><span>互动教学中心 <small>CLASSROOM HUB</small></span></a>
+    <div class="header-actions"><a class="manage-link" href="#/manage">＋ 添加内容</a><button id="fullscreen" type="button">⛶ <span>全屏投影</span></button></div>
+  </header>
+  <main id="hub" tabindex="-1"></main>
+  <footer class="hub-footer">CLASSROOM HUB · 学习、互动、练习</footer>
+</body>
 </html>

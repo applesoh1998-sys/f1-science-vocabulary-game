@@ -22,6 +22,7 @@ body {
 }
 button, a { font: inherit; }
 button { color: inherit; }
+.hub-return { color: #075c83; font-weight: 900; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
 .page-shell { width: min(1500px, calc(100% - 72px)); margin: 0 auto; }
 .topbar {
   height: 92px;

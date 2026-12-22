@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f6ef" />
+    <meta name="description" content="F3 Science 三语生字学习与课堂抢答游戏。" />
+    <title>F3 Science 生字大挑战</title>
+    <link rel="stylesheet" href="styles-f3.css" />
+    <script type="module" src="app-f3.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="F3 Science 生字大挑战首页">
+          <span class="brand-mark" aria-hidden="true">F3</span>
+          <span>SCIENCE <span class="brand-light">VOCABULARY</span></span>
+        </a>
+        <a class="hub-return" href="./">← 教学中心</a>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="开启音效" title="音效开关">
+          <span id="sound-icon" aria-hidden="true">♪</span>
+        </button>
+      </header>
+
+      <main id="app" tabindex="-1">
+        <section class="hero home-view" id="home-view">
+          <div class="hero-copy">
+            <p class="eyebrow">FORM 3 SCIENCE · KSSM</p>
+            <h1>F3 Science<br /><span>生字大挑战</span></h1>
+            <p class="hero-description">用一场轻松的游戏，记住每个 Bab 的必学生字。<br class="desktop-only" />马来文、华文、英文，一起学会。</p>
+            <div class="hero-pills"><span>✦ 三语词卡</span><span>✦ 课堂抢答</span><span>✦ 每题 100 分</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="book-card"><span class="book-icon">◉</span><span class="book-label">SCIENCE<br />WORD POWER</span><strong>ABC</strong><i>学 · 玩 · 记</i></div>
+            <span class="float-star star-one">✦</span><span class="float-star star-two">✳</span><span class="float-dot"></span>
+          </div>
+        </section>
+
+        <section class="chapter-section home-view" aria-labelledby="chapter-title">
+          <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR CHAPTER</p><h2 id="chapter-title">选择 Bab</h2></div><span class="section-note">10 个章节 · 持续更新</span></div>
+          <div class="chapter-grid" id="chapter-grid"></div>
+        </section>
+
+        <section class="game-view hidden" id="game-view" aria-live="polite"></section>
+      </main>
+
+      <footer class="site-footer"><span>F3 Science · 学好生字，科学更有趣。</span><span>CLASSROOM GAME · BAB 2</span></footer>
+    </div>
+    <div class="toast hidden" id="toast" role="status"></div>
+  </body>
+</html>
