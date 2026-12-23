@@ -2,6 +2,8 @@
   const app = document.querySelector('#app');
   const toastEl = document.querySelector('#toast');
   const sets = window.WORD_SETS || [];
+  const requestedBab = Number(new URLSearchParams(location.search).get('bab') || 1);
+  const chapterSets = () => sets.map((set, index) => ({ set, index })).filter(({ set }) => set.chapter === `Bab ${requestedBab}`);
   const state = { screen: 'home', setIndex: 0, card: 0, mode: '', question: 0, revealed: false, summaryPage: 0, spellingValue: '', spellingChecked: false };
   const lang = { bm: 'Bahasa Melayu', en: 'English' };
   const currentSet = () => sets[state.setIndex];
@@ -37,10 +39,10 @@
     setScreen('home');
     app.innerHTML = `<section class="hero home-view">
       <div class="hero-copy">
-        <p class="eyebrow">FORM 1 SCIENCE · KSSM</p>
+        <p class="eyebrow">FORM 1 SCIENCE · KSSM · BAB ${requestedBab}</p>
         <h1>F1 Science<br /><span>生字大挑战</span></h1>
         <p class="hero-description">先认识三语词卡，再开口练习。<br class="desktop-only" />马来文、华文、英文，一起学会。</p>
-        <div class="hero-pills"><span>✦ 3 个学习 Part</span><span>✦ 大字投屏</span><span>✦ 课堂口答</span><span>✦ 不保存记录</span></div>
+        <div class="hero-pills"><span>✦ ${chapterSets().length} 个学习 Part</span><span>✦ 大字投屏</span><span>✦ 课堂口答</span><span>✦ 不保存记录</span></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="lab-stage">
@@ -55,16 +57,12 @@
       </div>
     </section>
     <section class="set-section">
-      <div class="section-heading"><div><p class="eyebrow">CHOOSE A VOCABULARY PART</p><h2>F1 Science · Bab 1</h2></div><span class="section-note">每个 Part 20 个词汇 · 持续累计</span></div>
-      <div class="set-grid">${sets.map((set, index) => `<button class="set-card" type="button" data-action="open-set" data-index="${index}">
+      <div class="section-heading"><div><p class="eyebrow">CHOOSE A VOCABULARY PART</p><h2>F1 Science · Bab ${requestedBab}</h2></div><span class="section-note">三语词汇 · 持续累计</span></div>
+      <div class="set-grid">${chapterSets().map(({ set, index }) => `<button class="set-card" type="button" data-action="open-set" data-index="${index}">
         <span class="set-number">${set.chapter.toUpperCase()} · PART ${set.part}</span><span class="set-title">${set.title}</span>
         <span class="set-description">${set.description}</span><span class="set-bottom"><span>${set.words.length} 个三语词汇</span><span class="set-arrow">↗</span></span>
       </button>`).join('')}</div>
-      <aside class="next-set-promo" aria-label="下一套词汇预告">
-        <span class="promo-badge">COMING NEXT</span>
-        <div class="promo-copy"><strong>下一部分生字，继续累积</strong><span>科学词汇工具箱持续扩充，下一站敬请期待！</span></div>
-        <span class="promo-next">BAB 1 · PART 4 <b aria-hidden="true">🧪</b></span>
-      </aside>
+      <nav class="chapter-nav" aria-label="选择章节">${[1,2,3,4,5].map(bab => `<a class="secondary-button" href="?bab=${bab}">Bab ${bab}</a>`).join(' ')}</nav>
     </section>`;
   }
 
@@ -264,7 +262,7 @@
   });
 
   const requestedPart = new URLSearchParams(location.search).get('part');
-  const requestedIndex = sets.findIndex(set => String(set.part) === requestedPart);
+  const requestedIndex = sets.findIndex(set => set.chapter === `Bab ${requestedBab}` && String(set.part) === requestedPart);
   if (requestedIndex >= 0) openSet(requestedIndex);
   else renderHome();
 })();

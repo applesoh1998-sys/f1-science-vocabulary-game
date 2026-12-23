@@ -523,3 +523,10 @@ h2 { margin-bottom: 0; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.02
   .summary-actions button { width: 100%; }
 }
 
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+.chapter-nav a { text-decoration: none; }
