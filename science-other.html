@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c2b43" />
+    <meta name="description" content="Science Bab 1 三语生字卡与口头练习游戏。" />
+    <title>Science 生字大挑战</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="other-form-words.js" defer></script>
+    <script src="app-other.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" data-action="home" aria-label="Science 生字大挑战首页">
+          <span class="brand-mark">SC</span>
+          <span>SCIENCE <span class="brand-light">VOCABULARY</span></span>
+        </a>
+        <a href="./" class="hub-return">← 教学中心</a>
+        <button class="icon-button" type="button" data-action="fullscreen" aria-label="全屏显示" title="全屏显示">⛶</button>
+      </header>
+
+      <main id="app" tabindex="-1" aria-live="polite"></main>
+
+      <footer class="site-footer">
+        <span>Science · 学好生字，科学更有趣。</span>
+        <span>不保存成绩或进度</span>
+      </footer>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+  </body>
+</html>
