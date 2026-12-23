@@ -39,6 +39,12 @@
   }
   function activities(form, subject) {
     root.innerHTML = crumbs(form, subject) + intro('FORM ' + form.form + ' · ' + escape(subject.english).toUpperCase(), escape(subject.title), escape(subject.description)) +
+      (subject.id === 'science' ? `<section class="warmup-card">
+        <div><p class="eyebrow">TEACHER TOOLS</p><h2>教师课堂快捷入口</h2>
+        <p>课前复习、生字和游戏，选择章节即可进入。</p>
+        <a class="teacher-entry" href="teacher.html?form=${form.form}&amp;bab=1">🎯 打开教师图标页面 ↗</a></div>
+        <div class="warmup-links">${[1,2,3,4,5].map(bab => `<a href="warmup.html?form=${form.form}&amp;bab=${bab}">Bab ${bab} ↗</a>`).join('')}</div>
+      </section>` : '') +
       `<section class="hub-section"><div class="section-title"><div><p class="eyebrow">INTERACTIVE ACTIVITIES</p><h2>选择互动内容</h2></div></div>
       <div class="activity-list">${subject.activities.map((a, i) => `<a class="activity-tile" href="${escape(a.href)}">
         <span class="activity-number">${String(i + 1).padStart(2, '0')}</span><span><strong>${escape(a.title)}</strong><small>${escape(a.subtitle)}</small></span><b>进入 ↗</b></a>`).join('')}</div></section>`;

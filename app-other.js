@@ -60,6 +60,7 @@
     </section>
     <section class="set-section">
       <div class="section-heading"><div><p class="eyebrow">CHOOSE A VOCABULARY PART</p><h2>F${requestedForm} Science · Bab ${requestedBab}</h2></div><span class="section-note">三语词汇 · 持续累计</span></div>
+      ${window.teacherTools(requestedForm, requestedBab)}
       <div class="set-grid">${chapterSets().map(({ set, index }) => `<button class="set-card" type="button" data-action="open-set" data-index="${index}">
         <span class="set-number">${set.chapter.toUpperCase()} · PART ${set.part}</span><span class="set-title">${set.title}</span>
         <span class="set-description">${set.description}</span><span class="set-bottom"><span>${set.words.length} 个三语词汇</span><span class="set-arrow">↗</span></span>
@@ -92,8 +93,10 @@
         <nav class="study-shortcuts" aria-label="快速前往">
           <button class="secondary-button" type="button" data-action="quick-practice">直接去练习</button>
           <button class="secondary-button" type="button" data-action="quick-summary">直接看总结</button>
+          <a class="secondary-button" href="warmup.html?form=${requestedForm}&amp;bab=${requestedBab}">课前 3 分钟</a>
         </nav>
       </section>
+      ${window.teacherTools(requestedForm, requestedBab)}
       <section class="study-heading"><p class="eyebrow">${set.chapter.toUpperCase()} · PART ${set.part} · ${set.label.toUpperCase()}</p><h1>先认识，再挑战<span class="title-spark">✦</span></h1><p>点击词卡查看华文。学完20个词后，先看总结，再开始口头练习。</p></section>
       <p class="game-tip">这一轮的学习进度只在当前页面中显示，不会保存。</p></div>`;
   }
@@ -265,7 +268,10 @@
 
   const requestedPart = new URLSearchParams(location.search).get('part');
   const requestedIndex = sets.findIndex(set => set.chapter === `Bab ${requestedBab}` && String(set.part) === requestedPart);
-  if (requestedIndex >= 0) openSet(requestedIndex);
+  if (requestedIndex >= 0) {
+    openSet(requestedIndex);
+    if (new URLSearchParams(location.search).get('mode') === 'game') renderModePicker();
+  }
   else renderHome();
 })();
 

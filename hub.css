@@ -70,3 +70,9 @@ h2 { font-size: clamp(29px, 2.7vw, 42px); margin-bottom: 0; }
   .activity-tile { padding: 13px; gap: 10px; }.activity-number { min-width: 38px; height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.warmup-card { margin: 24px 0; padding: clamp(18px, 2.5vw, 32px); border: 2px solid #9ab9ca; border-radius: 20px; background: #e0eef4; color: #102e43; }
+.warmup-card h2 { font-size: clamp(25px, 3vw, 42px); margin: 0 0 8px; }
+.warmup-card p { font-size: clamp(16px, 1.6vw, 23px); }
+.warmup-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.warmup-links a { background: #075674; color: white; border-radius: 12px; padding: 12px 20px; text-decoration: none; font-size: clamp(17px, 1.6vw, 24px); font-weight: 800; }
+.teacher-entry { display: inline-block; margin: 0 0 14px; color: white; background: #075674; padding: 12px 18px; border-radius: 12px; font-size: clamp(17px,1.6vw,24px); font-weight: 850; text-decoration: none; }
