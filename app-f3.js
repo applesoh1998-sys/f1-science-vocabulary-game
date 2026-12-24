@@ -50,14 +50,13 @@ function renderCards() {
   const first = state.card === 0;
   const last = state.card === words.length - 1;
   gameView.innerHTML = `${topLine('生字学习', `${state.card + 1} / 20`)}
-    <section class="game-intro"><p class="eyebrow">BAB 2 · ROUND ${state.round + 1}</p><h1>先认识，再挑战<span class="title-spark">✦</span></h1><p>逐张认识这轮的20个三语生字。准备好后，就来挑战吧！</p></section>
     <section class="flashcard-wrap"><div class="flashcard-progress"><span>学习词卡</span><span>${String(state.card + 1).padStart(2, '0')} <i>/ 20</i></span></div>
       <button class="flashcard ${state.answered ? 'flipped' : ''}" type="button" data-action="flip" aria-label="${state.answered ? '三语答案' : `${languageInfo.bm.name} ${word.bm}，点击查看三语答案`}">
         ${state.answered ? `<span class="flash-label">三语词汇</span><span class="flash-term zh-term">${word.zh}</span><span class="flash-translation">${word.bm}</span><span class="flash-translation">${word.en}</span>` : `<span class="flash-label">${languageInfo.bm.name} · 点击翻开答案</span><span class="flash-term">${word.bm}</span><span class="flash-hint">点一下，看看三语词汇 <span>↗</span></span>`}
       </button>
       <div class="card-controls"><button class="secondary-button" data-action="prev-card" ${first ? 'disabled' : ''}>← 上一张</button><button class="primary-button" data-action="${last ? 'start-quiz' : 'next-card'}">${last ? '开始挑战' : '下一张 →'}</button></div>
       <div class="progress-track"><span style="width:${((state.card + 1) / 20) * 100}%"></span></div>
-    </section><p class="game-tip">提示：课堂上由老师点击学生口头回答的选项。</p>`;
+    </section>`;
 }
 
 function quizQuestion() {

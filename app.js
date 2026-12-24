@@ -93,8 +93,7 @@
           <a class="secondary-button" href="warmup.html?form=1&amp;bab=${Number(set.chapter.replace('Bab ', ''))}">课前 3 分钟</a>
         </nav>
       </section>
-      <section class="study-heading"><p class="eyebrow">${set.chapter.toUpperCase()} · PART ${set.part} · ${set.label.toUpperCase()}</p><h1>先认识，再挑战<span class="title-spark">✦</span></h1><p>点击词卡查看华文。学完20个词后，先看总结，再开始口头练习。</p></section>
-      <p class="game-tip">这一轮的学习进度只在当前页面中显示，不会保存。</p></div>`;
+      </div>`;
   }
 
   function renderSummary() {
