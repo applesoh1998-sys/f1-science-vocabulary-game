@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 570" role="img" aria-label="Respiratory system with six numbered structures">
+<defs>
+ <linearGradient id="lung" x2="0" y2="1"><stop stop-color="#f8b5b0"/><stop offset="1" stop-color="#e78381"/></linearGradient>
+ <pattern id="rings" width="22" height="9" patternUnits="userSpaceOnUse"><rect width="22" height="9" fill="#e6c49c"/><path d="M0 7H22" stroke="#a67955" stroke-width="2"/></pattern>
+</defs>
+<rect width="800" height="570" rx="16" fill="#fff"/>
+<!-- Head and neck, shown in profile -->
+<path d="M364 202 L364 162 Q340 151 333 134 L313 132 Q305 129 311 119 L322 104 Q309 94 318 85 L328 69 Q337 28 385 22 Q443 15 462 58 Q478 90 454 125 Q441 149 447 183 L472 204" fill="#f2d6bd" stroke="#886b59" stroke-width="3"/>
+<path d="M320 94 Q347 79 377 91 Q392 101 394 120 L401 151" fill="none" stroke="#bd686c" stroke-width="12" stroke-linecap="round"/>
+<path d="M320 113 Q351 108 378 115" fill="none" stroke="#a5685d" stroke-width="3"/>
+<!-- Chest and lungs -->
+<path d="M365 180 Q304 190 256 219 Q207 253 192 331 L174 500 Q396 541 619 500 L602 330 Q588 248 537 217 Q493 190 447 180" fill="#f7e5d7" stroke="#aa8e79" stroke-width="3"/>
+<path d="M369 215 Q331 198 294 234 Q244 281 227 400 Q222 453 250 466 Q286 477 344 454 Q364 440 371 395 Z" fill="url(#lung)" stroke="#a7565e" stroke-width="3"/>
+<path d="M428 216 Q462 202 495 235 Q548 288 562 404 Q569 450 542 464 Q507 475 459 451 Q438 430 428 388 Z" fill="url(#lung)" stroke="#a7565e" stroke-width="3"/>
+<path d="M390 141 Q400 144 410 144 L412 288 L390 288 Z" fill="url(#rings)" stroke="#936b4d" stroke-width="2"/>
+<!-- Bronchi and smaller branches -->
+<g fill="none" stroke="#a87951" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M401 281 L345 320 L305 356 M401 281 L457 320 L506 353" stroke-width="15"/>
+ <path d="M345 320 L320 288 M332 332 L282 320 M305 356 L278 393 M305 356 L334 391 M457 320 L484 285 M481 336 L526 319 M506 353 L532 388 M506 353 L476 393" stroke-width="7"/>
+ <path d="M278 393 L262 415 M278 393 L286 420 M334 391 L345 418 M320 288 L299 273 M532 388 L545 414 M476 393 L465 419 M484 285 L502 270" stroke-width="4"/>
+</g>
+<path d="M221 467 Q394 420 567 467 Q402 447 221 478 Z" fill="#c58c85" stroke="#945c5a" stroke-width="3"/>
+<!-- Enlarged air sacs -->
+<path d="M533 385 Q593 378 626 330" fill="none" stroke="#678393" stroke-dasharray="5 5" stroke-width="2"/>
+<g fill="#f4a8a5" stroke="#a7565e" stroke-width="2.5">
+ <circle cx="651" cy="309" r="15"/><circle cx="676" cy="312" r="16"/><circle cx="690" cy="335" r="15"/><circle cx="672" cy="351" r="16"/><circle cx="646" cy="344" r="16"/><circle cx="632" cy="327" r="14"/><circle cx="658" cy="328" r="15"/>
+</g>
+<!-- Numbered leader lines -->
+<g stroke="#164e68" stroke-width="2.5" fill="none">
+ <path d="M263 70 L328 94"/><path d="M473 160 L404 199"/><path d="M190 267 L355 309"/><path d="M177 374 L280 392"/><path d="M735 277 L683 314"/><path d="M610 505 L440 455"/>
+</g>
+<g fill="#075e79" stroke="#fff" stroke-width="2">
+ <circle cx="250" cy="65" r="19"/><circle cx="490" cy="151" r="19"/><circle cx="173" cy="262" r="19"/><circle cx="158" cy="371" r="19"/><circle cx="750" cy="264" r="19"/><circle cx="626" cy="514" r="19"/>
+</g>
+<g fill="white" font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle" dominant-baseline="central">
+ <text x="250" y="65">1</text><text x="490" y="151">2</text><text x="173" y="262">3</text><text x="158" y="371">4</text><text x="750" y="264">5</text><text x="626" y="514">6</text>
+</g>
+</svg>
