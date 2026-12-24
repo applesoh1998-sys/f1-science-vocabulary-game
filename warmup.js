@@ -128,7 +128,10 @@
     const q = state.questions[state.index];
     stage.innerHTML = `<section class="panel">
       <div class="status"><span>Form ${state.form} · Bab ${state.bab} · 第 ${state.index + 1} / 5 题</span>
-        <div class="actions"><span class="timer" id="timer">${clockText()}</span><button id="pause" data-action="pause">${state.remaining <= 0 ? '时间到' : state.interval === null ? '继续计时' : '暂停'}</button></div></div>
+        <div class="actions"><span class="timer" id="timer">${clockText()}</span>
+          <button class="primary" data-action="${state.revealed ? 'next' : 'reveal'}">${state.revealed ? (state.index === 4 ? '完成本轮 →' : '下一题 →') : '揭晓答案'}</button>
+          <button id="pause" data-action="pause">${state.remaining <= 0 ? '时间到' : state.interval === null ? '继续计时' : '暂停'}</button>
+        </div></div>
       <div class="progress"><i style="width:${(state.index + 1) * 20}%"></i></div>
       <div class="question"><p>${esc(q.type)} · 选择一项</p><h1>${esc(q.prompt)}</h1>${q.clue ? `<p class="clue">${esc(q.clue)}</p>` : ''}</div>
       <div class="options">${q.options.map((o, i) => {
@@ -136,8 +139,7 @@
         return `<button class="option ${cls}" data-action="choose" data-index="${i}" aria-pressed="${state.selected === i}" ${state.revealed ? 'disabled' : ''}><b>${'ABCD'[i]}</b><span>${esc(o.text)}</span></button>`;
       }).join('')}</div>
       ${state.revealed ? `<div class="feedback">✓ ${esc(q.explanation)}</div>` : '<p class="hint">先让全班讨论或说出 A–D，再点击揭晓。</p>'}
-      <div class="actions"><button class="primary" data-action="${state.revealed ? 'next' : 'reveal'}">${state.revealed ? (state.index === 4 ? '完成本轮 →' : '下一题 →') : '揭晓答案'}</button>
-      <button data-action="setup">返回设置</button></div>
+      <div class="actions question-actions"><button data-action="setup">返回设置</button></div>
     </section>`;
     if (state.remaining <= 0) document.querySelector('#pause').disabled = true;
   }

@@ -21,6 +21,8 @@ select { width: 100%; padding: 13px; border: 2px solid #7696aa; border-radius: 1
 .primary { background: #075674; color: white; border-color: #075674; }
 .actions, .status { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .status { justify-content: space-between; font-weight: 850; font-size: clamp(17px, 1.8vw, 25px); margin-bottom: 14px; }
+.status .actions { position: static; flex-wrap: nowrap; margin: 0; padding: 0; border-radius: 0; background: transparent; backdrop-filter: none; box-shadow: none; }
+.status .actions .primary { white-space: nowrap; }
 .timer { padding: 9px 15px; border: 2px solid #83a6b9; border-radius: 14px; background: #e3f0f5; font-variant-numeric: tabular-nums; }
 .progress { height: 10px; background: #d5e3eb; border-radius: 20px; overflow: hidden; margin-bottom: 24px; }
 .progress i { display: block; height: 100%; background: #087398; }
