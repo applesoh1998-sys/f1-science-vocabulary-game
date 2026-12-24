@@ -23,19 +23,30 @@
   const intro = (eyebrow, title, copy) => `<section class="hub-intro"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="intro-copy">${copy}</p></section>`;
   const crumbs = (form, subject) => `<nav class="crumbs" aria-label="当前位置"><a href="#/">首页</a><span>›</span>${subject ? `<a href="${formLink(form.form)}">Form ${form.form}</a><span>›</span><strong>${escape(subject.title)}</strong>` : `<strong>Form ${form.form}</strong>`}</nav>`;
   function home() {
-    root.innerHTML = intro('INTERACTIVE CLASSROOM', '互动教学中心', '选择年级，进入科目与课堂互动活动。') +
+    root.innerHTML = intro('SCIENCE CLASSROOM', '科学互动教学中心', '选择年级，再选择课堂活动。') +
       `<section class="hub-section"><div class="section-title"><div><p class="eyebrow">CHOOSE A FORM</p><h2>选择年级</h2></div></div>
       <div class="form-grid">${forms.map(f => `<a class="form-tile form-${f.form}" href="${formLink(f.form)}">
         <span class="tile-number">0${f.form}</span><strong>Form ${f.form}</strong><span class="tile-sub">中学第 ${f.form} 年</span>
-        <span class="tile-bottom">${f.subjects.length ? f.subjects.length + ' 个科目' : '等待添加内容'} <b>↗</b></span></a>`).join('')}</div></section>`;
+        <span class="tile-bottom">科学活动 <b>↗</b></span></a>`).join('')}</div></section>`;
   }
-  function subjects(form) {
-    root.innerHTML = crumbs(form) + intro('FORM ' + form.form, 'Form ' + form.form, '选择科目，查看可用的互动教学内容。') +
-      `<section class="hub-section"><div class="section-title"><div><p class="eyebrow">SUBJECTS</p><h2>选择科目</h2></div></div>
-      ${form.subjects.length ? `<div class="subject-grid">${form.subjects.map(s => `<a class="subject-tile" href="${subjectLink(form.form, s.id)}">
-        <span class="subject-icon" aria-hidden="true">${escape(s.icon)}</span><span class="eyebrow">${escape(s.english)}</span>
-        <strong>${escape(s.title)}</strong><span>${escape(s.description)}</span><b class="tile-bottom">${s.activities.length} 个互动内容 ↗</b></a>`).join('')}</div>`
-      : '<div class="empty-state"><strong>这个年级还没有添加内容</strong><p>添加科目后，内容会显示在这里。</p></div>'}</section>`;
+  function subjects(form, initialBab = 1) {
+    let bab = [1,2,3,4,5].includes(initialBab) ? initialBab : 1;
+    root.innerHTML = crumbs(form) + intro('FORM ' + form.form + ' · SCIENCE', 'Form ' + form.form + ' 科学', '选择章节后，点击图标进入课堂活动。') +
+      `<section class="hub-section"><label class="chapter-choice">章节
+        <select id="chapter-choice">${[1,2,3,4,5].map(n => '<option value="' + n + '"' + (n === bab ? ' selected' : '') + '>Bab ' + n + '</option>').join('')}</select>
+      </label><div id="activity-icons"></div><div id="chapter-extra"></div></section>`;
+    const update = () => {
+      root.querySelector('#activity-icons').innerHTML = window.teacherTools(form.form, bab);
+      const extra = form.subjects.find(s => s.id === 'science')?.activities.filter(a =>
+        /Food War|额外练习/.test(a.title) && (bab === 2));
+      root.querySelector('#chapter-extra').innerHTML = (extra || []).map(a =>
+        `<a class="activity-tile" href="${escape(a.href)}"><strong>${escape(a.title)}</strong> · ${escape(a.subtitle)} ↗</a>`).join('');
+    };
+    root.querySelector('#chapter-choice').addEventListener('change', event => {
+      bab = Number(event.target.value);
+      location.hash = '/form/' + form.form + '/bab/' + bab;
+    });
+    update();
   }
   function activities(form, subject) {
     root.innerHTML = crumbs(form, subject) + intro('FORM ' + form.form + ' · ' + escape(subject.english).toUpperCase(), escape(subject.title), escape(subject.description)) +
@@ -50,11 +61,9 @@
         <span class="activity-number">${String(i + 1).padStart(2, '0')}</span><span><strong>${escape(a.title)}</strong><small>${escape(a.subtitle)}</small></span><b>进入 ↗</b></a>`).join('')}</div></section>`;
   }
   function manage() {
-    root.innerHTML = intro('CONTENT MANAGER', '添加互动内容', '填写网站链接，加入指定年级和科目。草稿只保存在此浏览器。') +
+    root.innerHTML = intro('CONTENT MANAGER', '添加科学互动内容', '填写网站链接，加入指定年级。草稿只保存在此浏览器。') +
       `<section class="hub-section"><form id="add-content" class="manage-form">
         <label>年级<select name="form">${forms.map(f => `<option value="${f.form}">Form ${f.form}</option>`).join('')}</select></label>
-        <label>科目名称（华文）<input name="subject" required placeholder="例如 科学"></label>
-        <label>科目英文名称<input name="english" required placeholder="Science"></label>
         <label>活动名称<input name="title" required placeholder="例如 Bab 2 生字游戏"></label>
         <label>活动说明<input name="subtitle" required placeholder="例如 呼吸系统"></label>
         <label>网页链接<input name="href" type="url" required placeholder="https://"></label>
@@ -69,13 +78,13 @@
       let url;
       try { url = new URL(values.href); } catch { return; }
       if (!['https:', 'http:'].includes(url.protocol)) return;
-      const english = values.english.trim();
+      const english = 'Science';
       const id = english.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       const status = root.querySelector('#manage-status');
-      if (!id || !values.subject.trim() || !values.title.trim() || !values.subtitle.trim()) {
-        status.textContent = '请填写完整资料，科目英文名称需包含英文字母。'; return;
+      if (!values.title.trim() || !values.subtitle.trim()) {
+        status.textContent = '请填写完整资料。'; return;
       }
-      const entry = { form: Number(values.form), id, subject: values.subject.trim(), english, title: values.title.trim(), subtitle: values.subtitle.trim(), href: url.href };
+      const entry = { form: Number(values.form), id, subject: '科学', english, title: values.title.trim(), subtitle: values.subtitle.trim(), href: url.href };
       drafts.push(entry);
       try { localStorage.setItem(storageKey, JSON.stringify(drafts)); } catch { status.textContent = '浏览器无法保存草稿。'; drafts.pop(); return; }
       location.reload();
@@ -97,9 +106,9 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[0] === 'manage') { manage(); root.focus({ preventScroll: true }); window.scrollTo(0, 0); return; }
     const form = parts[0] === 'form' ? forms.find(f => f.form === Number(parts[1])) : null;
-    const subject = form && parts[2] ? form.subjects.find(s => s.id === decodeURIComponent(parts[2])) : null;
-    if (subject) activities(form, subject);
-    else if (form) subjects(form);
+    const subject = form && parts[2] && parts[2] !== 'bab' ? form.subjects.find(s => s.id === decodeURIComponent(parts[2])) : null;
+    if (subject && subject.id !== 'science') activities(form, subject);
+    else if (form) subjects(form, parts[2] === 'bab' ? Number(parts[3]) : 1);
     else home();
     root.focus({ preventScroll: true });
     window.scrollTo(0, 0);

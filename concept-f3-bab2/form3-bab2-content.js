@@ -84,8 +84,8 @@ const originalShowLinks = showLinks;
 showLinks = function () {
   originalShowLinks();
   for (const [url, label] of [
-    ['https://drive.google.com/file/d/1Xyqap2l3D0V5Q923AOB6-NTQfkbUtzVT/view', '📑 打开 F3 Bab 2 双语 Slides'],
-    [bab2VideoFolder, '▶ F3 Bab 2 视频资料夹 · OneDrive']
+    [bab2VideoFolder, '▶ 最新视频资料夹 · OneDrive'],
+    ['https://drive.google.com/file/d/1ucZgvYppoGlGu655r15ilAzF8XXoLBhU/view', '📚 F3 / F4 额外知识']
   ]) {
     const a = document.createElement('a');
     a.href = url;
@@ -97,10 +97,3 @@ showLinks = function () {
 };
 showLinks();
 
-document.getElementById('topicPicker').addEventListener('change', event => {
-  const start = event.target.value === '2.1' ? 0 : steps.findIndex(step => step.part === event.target.value);
-  if (start === undefined) return;
-  summary = false;
-  index = start;
-  render();
-});

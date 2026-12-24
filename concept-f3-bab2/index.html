@@ -3,25 +3,53 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Form 3 · Bab 2.1 学前概念</title>
+<link rel="stylesheet" href="../teacher.css">
+<script src="../teacher-tools.js" defer></script>
+<script src="../science-resources.js" defer></script>
+<script src="../source-links.js" defer></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f4;color:#123349;font-family:Arial,'Microsoft YaHei',sans-serif}button{font:inherit;cursor:pointer;border:2px solid #91aab8;border-radius:12px;background:white;color:#123349;padding:12px 19px;font-weight:700}button:focus-visible{outline:4px solid #e49a12;outline-offset:3px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 3vw;background:#fff;border-bottom:2px solid #b6c9d1;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.06em}main{max-width:1500px;margin:auto;padding:clamp(12px,2.5vw,40px)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{font-weight:800;color:#00617b;letter-spacing:.08em;font-size:clamp(14px,1.5vw,23px)}.progress{height:8px;background:#d2e0e5;border-radius:8px;margin:15px 0;overflow:hidden}.progress i{display:block;height:100%;background:#087591;transition:width .2s}.stage{background:white;border:2px solid #9bb2be;border-radius:22px;padding:clamp(18px,3vw,48px);min-height:45vh}.section{font-weight:700;color:#00617b;font-size:clamp(16px,1.7vw,26px)}h1{font-size:clamp(30px,4.6vw,76px);line-height:1.12;margin:14px 0 8px}h2{font-size:clamp(23px,3vw,48px);line-height:1.2;margin:0}.en{font-style:italic;color:#34586d;font-size:clamp(21px,2.7vw,44px);line-height:1.35;margin:5px 0 22px}.note{border-left:7px solid #087591;background:#eaf5f7;border-radius:10px;padding:clamp(13px,1.8vw,28px);margin:15px 0}.ms{font-size:clamp(23px,3vw,48px);font-weight:700;line-height:1.3}.note .en{margin:5px 0 0}.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:18px 0}.node{background:#123d55;color:white;border-radius:12px;padding:13px 16px;text-align:center;font-size:clamp(18px,2.1vw,34px);font-weight:700}.node small{display:block;font-size:.78em;font-style:italic;font-weight:500}.arrow{font-size:clamp(20px,3vw,42px);color:#a55c00;font-weight:bold}.controls{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.primary{background:#075e79;color:white;border-color:#075e79}.primary:disabled,button:disabled{opacity:.42;cursor:default}.hint{color:#456377;font-size:clamp(15px,1.4vw,21px)}.hidden{display:none!important}.summary .note{break-inside:avoid}.foot{margin-top:16px;color:#456377;font-size:14px}@media print{header,.controls,.progress,.hint,.top{display:none}body{background:white}main,.stage{padding:0;border:0}.note{border:1px solid #888}}
 .diagram{display:block;width:min(100%,1050px);max-height:65vh;object-fit:contain;margin:16px auto;background:#fff;border:1px solid #b6c9d1;border-radius:12px}.resources{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;align-items:center}.resources a{display:inline-block;background:#075e79;color:white;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:12px}.resources a:focus-visible{outline:4px solid #e49a12}.editor{padding:16px;border:2px solid #9bb2be;border-radius:12px;background:white}.editor label{display:grid;gap:6px;margin:12px 0;font-weight:bold}.editor input{font:inherit;padding:10px;border:2px solid #91aab8;border-radius:8px;width:100%}.editor button{margin:4px}.editor summary{font-weight:bold;cursor:pointer}
 .structure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin:18px 0}.structure-item{border-left:5px solid #087591;background:#eaf5f7;border-radius:10px;padding:12px 16px}.structure-item strong{display:block;font-size:clamp(20px,2.2vw,32px);line-height:1.2}.structure-item span{display:block;color:#34586d;font-style:italic;font-size:clamp(17px,1.8vw,26px);margin-top:4px}@media(max-width:650px){.structure-grid{grid-template-columns:1fr}}
 </style>
-<style>.controls{position:sticky;bottom:0;z-index:10;padding:12px;background:#edf2f4ee;border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 -4px 14px #12334922}</style>
+<style>
+.controls{margin:10px 0 16px;justify-content:flex-start}
+.diagram-lesson{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:18px;align-items:center}
+.diagram-lesson .diagram{width:100%;max-height:56vh;margin:0}
+.label-list{display:grid;gap:8px}
+.label-reveal{display:flex;align-items:center;gap:12px;text-align:left;background:#eaf5f7;font-size:clamp(16px,1.7vw,25px);padding:9px 12px}
+.label-reveal b{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#075e79;color:white}
+.label-reveal[aria-expanded="false"] span{color:#456377}
+.label-reveal[aria-expanded="true"]{background:#d4efdf;border-color:#438364}
+.flow-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.flow-nav button{font-size:clamp(15px,1.6vw,23px);padding:9px 13px;background:#fff}
+.flow-nav button[aria-current="step"]{background:#075e79;color:white;border-color:#075e79}
+.source-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;background:#fff;border:1px solid #b6c9d1;border-radius:12px}
+.source-links a{background:#e0eef4;color:#075674;text-decoration:none;border:1px solid #91aab8;border-radius:8px;padding:7px 10px;font-weight:700}
+.source-links small{flex-basis:100%;color:#456377}
+#revealAnswer[hidden]{display:none}
+@media(max-width:700px){.diagram-lesson{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<div data-teacher-nav data-form="3" data-bab="2" data-root="../"></div>
 <header><span class="brand">F3 SCIENCE · 学前概念</span><button id="full">⛶ 全屏投影</button></header>
-<main><div class="top"><span class="tag" id="partTitle">BAB 2 · SISTEM RESPIRASI</span><label>章节<select id="topicPicker"><option value="2.1">2.1 Respiration</option><option value="2.2">2.2 Gaseous exchange</option><option value="2.3">2.3 Respiratory health</option></select></label><strong id="count"></strong></div><div class="progress"><i id="bar"></i></div>
-<section class="stage" id="stage" aria-live="polite"></section>
-<div class="controls"><button id="prev">← 上一步</button><button id="summary">📖 完整笔记</button><button class="primary" id="next">下一步 →</button></div>
+<main><div class="top"><span class="tag" id="partTitle">BAB 2 · SISTEM RESPIRASI</span><label>章节<select id="topicPicker"><option value="2.1">2.1 Respiration</option><option value="2.2">2.2 Gaseous exchange</option><option value="2.3">2.3 Respiratory health</option></select></label><strong id="count"></strong></div><div id="flowNav" class="flow-nav" aria-label="教学顺序"></div><div class="progress"><i id="bar"></i></div>
+<div class="controls"><button id="prev">← 上一步</button><button id="summary">📖 完整笔记</button><button id="revealAnswer" class="primary" aria-expanded="false">显示答案 · Jawapan</button><button class="primary" id="next">下一步 →</button></div>
 <div class="resources" id="resources"></div>
+<div class="source-links" data-source-links data-form="3" data-bab="2"></div>
+<details class="editor"><summary>浏览最新课件资料夹</summary>
+<p class="hint">Google Drive 显示资料夹中的文件。视频可从上方 OneDrive 资料夹打开。</p>
+<a href="https://drive.google.com/drive/folders/1D-dMi2j0NV3lGmIl4PQ2XabUJh01kL0Q" target="_blank" rel="noopener noreferrer">打开 F3 Google Drive 资料夹 ↗</a>
+<iframe title="F3 Google Drive 最新文件" loading="lazy" src="https://drive.google.com/embeddedfolderview?id=1D-dMi2j0NV3lGmIl4PQ2XabUJh01kL0Q#list" style="width:100%;height:350px;border:1px solid #b6c9d1;margin-top:12px"></iframe>
+</details>
 <details class="editor"><summary>老师设置 · 添加课件 / YouTube 链接</summary>
 <form id="linkForm"><label>课件链接（Google Slides、PowerPoint 等）<input id="slideUrl" type="url" placeholder="https://..." ></label>
 <label>YouTube 视频链接<input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." ></label>
 <button class="primary" type="submit">保存链接</button><button id="exportLinks" type="button">导出链接设置</button>
 <label>导入链接设置<input id="importLinks" type="file" accept=".json,application/json"></label>
 <p class="hint" id="linkStatus">链接保存在当前浏览器，可导出后在其他设备导入。</p></form></details>
+<section class="stage" id="stage" aria-live="polite"></section>
 <p class="hint">点击下一步逐条呈现 · 也可使用键盘 ← → · 完整笔记供学生抄写</p>
 <p class="foot">Form 3 Science · Bab 2 · 资料来源：MK F3Sn Bab 2 双语 Slides、KK OneDrive Bab 2 视频资料</p></main>
 <script>
@@ -71,5 +99,6 @@ el('exportLinks').onclick=()=>{const a=document.createElement('a');const url=URL
 el('importLinks').onchange=async e=>{try{const f=e.target.files[0];if(f)acceptLinks(JSON.parse(await f.text()))}catch(err){el('linkStatus').textContent='导入失败：'+err.message}};
 </script>
 <script src="form3-bab2-content.js"></script>
+<script src="lesson-flow.js"></script>
 <script src="teacher-reveal.js"></script>
 </body></html>

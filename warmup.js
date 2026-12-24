@@ -108,6 +108,7 @@
     updateChapters();
   }
   function updateChapters() {
+    window.updateTeacherNav(state.form, state.bab);
     stage.querySelector('#bab').innerHTML = topics[state.form].map((name, i) =>
       `<option value="${i + 1}" ${i + 1 === state.bab ? 'selected' : ''}>Bab ${i + 1} · ${esc(name)}</option>`).join('');
   }
@@ -131,6 +132,7 @@
         <div class="actions"><span class="timer" id="timer">${clockText()}</span>
           <button class="primary" data-action="${state.revealed ? 'next' : 'reveal'}">${state.revealed ? (state.index === 4 ? '完成本轮 →' : '下一题 →') : '揭晓答案'}</button>
           <button id="pause" data-action="pause">${state.remaining <= 0 ? '时间到' : state.interval === null ? '继续计时' : '暂停'}</button>
+          <button data-action="setup">返回设置</button>
         </div></div>
       <div class="progress"><i style="width:${(state.index + 1) * 20}%"></i></div>
       <div class="question"><p>${esc(q.type)} · 选择一项</p><h1>${esc(q.prompt)}</h1>${q.clue ? `<p class="clue">${esc(q.clue)}</p>` : ''}</div>
@@ -139,7 +141,6 @@
         return `<button class="option ${cls}" data-action="choose" data-index="${i}" aria-pressed="${state.selected === i}" ${state.revealed ? 'disabled' : ''}><b>${'ABCD'[i]}</b><span>${esc(o.text)}</span></button>`;
       }).join('')}</div>
       ${state.revealed ? `<div class="feedback">✓ ${esc(q.explanation)}</div>` : '<p class="hint">先让全班讨论或说出 A–D，再点击揭晓。</p>'}
-      <div class="actions question-actions"><button data-action="setup">返回设置</button></div>
     </section>`;
     if (state.remaining <= 0) document.querySelector('#pause').disabled = true;
   }
@@ -152,7 +153,7 @@
   }
   stage.addEventListener('change', e => {
     if (e.target.id === 'form') { state.form = Number(e.target.value); state.bab = 1; updateChapters(); }
-    if (e.target.id === 'bab') state.bab = Number(e.target.value);
+    if (e.target.id === 'bab') { state.bab = Number(e.target.value); window.updateTeacherNav(state.form, state.bab); }
     if (e.target.id === 'mode') state.mode = e.target.value;
   });
   function act(action, index) {
