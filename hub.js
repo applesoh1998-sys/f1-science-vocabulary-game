@@ -23,11 +23,10 @@
   const intro = (eyebrow, title, copy) => `<section class="hub-intro"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="intro-copy">${copy}</p></section>`;
   const crumbs = (form, subject) => `<nav class="crumbs" aria-label="当前位置"><a href="#/">首页</a><span>›</span>${subject ? `<a href="${formLink(form.form)}">Form ${form.form}</a><span>›</span><strong>${escape(subject.title)}</strong>` : `<strong>Form ${form.form}</strong>`}</nav>`;
   function home() {
-    root.innerHTML = intro('SCIENCE CLASSROOM', '科学互动教学中心', '选择年级，再选择课堂活动。') +
-      `<section class="hub-section"><div class="section-title"><div><p class="eyebrow">CHOOSE A FORM</p><h2>选择年级</h2></div></div>
+    root.innerHTML = `<section class="hub-section form-selection" aria-label="选择年级">
       <div class="form-grid">${forms.map(f => `<a class="form-tile form-${f.form}" href="${formLink(f.form)}">
-        <span class="tile-number">0${f.form}</span><strong>Form ${f.form}</strong><span class="tile-sub">中学第 ${f.form} 年</span>
-        <span class="tile-bottom">科学活动 <b>↗</b></span></a>`).join('')}</div></section>`;
+        <span class="form-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 5h12M21 5v15L9 39q-2 4 4 4h22q6 0 4-4L27 20V5M15 32h18"/></svg></span>
+        <strong>Form ${f.form}</strong><span class="tile-sub">中学第 ${f.form} 年</span></a>`).join('')}</div></section>`;
   }
   function subjects(form, initialBab = 1) {
     let bab = [1,2,3,4,5].includes(initialBab) ? initialBab : 1;
