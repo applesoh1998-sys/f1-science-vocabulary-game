@@ -30,8 +30,8 @@
   }
   function subjects(form, initialBab = 1) {
     let bab = [1,2,3,4,5].includes(initialBab) ? initialBab : 1;
-    root.innerHTML = crumbs(form) + intro('FORM ' + form.form + ' · SCIENCE', 'Form ' + form.form + ' 科学', '选择章节后，点击图标进入课堂活动。') +
-      `<section class="hub-section"><label class="chapter-choice">章节
+    root.innerHTML = crumbs(form) +
+      `<section class="hub-section form-activity-picker"><label class="chapter-choice">Form ${form.form} · 章节
         <select id="chapter-choice">${[1,2,3,4,5].map(n => '<option value="' + n + '"' + (n === bab ? ' selected' : '') + '>Bab ' + n + '</option>').join('')}</select>
       </label><div id="activity-icons"></div><div id="chapter-extra"></div></section>`;
     const update = () => {
